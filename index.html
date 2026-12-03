@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171714">
+<meta name="description" content="Pernak Pernik Betawi — souvenir, dekorasi, kembang kelapa, dan jasa kesenian budaya Betawi.">
+<title>Pernak Pernik Betawi — Merawat Tradisi, Menghadirkan Kreasi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#171714;--ink-soft:#24231f;--gold:#c5a66a;--gold-light:#e8d8b5;
+ --paper:#faf9f6;--white:#fff;--muted:#77756e;--line:#e9e5dc;
+ --green:#34483d;--shadow:0 18px 50px rgba(27,25,19,.09);
+ --radius:22px;--max:1180px
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"DM Sans",sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+img{max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit}
+.container{width:min(var(--max),calc(100% - 40px));margin:auto}
+.eyebrow{font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:#a38348;font-weight:800}
+h1,h2,h3,.serif{font-family:"Playfair Display",serif;line-height:1.14}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.7px}
+p{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:13px 21px;border-radius:999px;font-size:13px;font-weight:800;transition:.25s;cursor:pointer}
+.btn:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--ink);border-color:#cfc8ba}
+.btn-outline:hover{color:var(--ink)}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:var(--gold-light);border-color:var(--gold-light)}
+.topbar{background:var(--ink);color:#eee8dc;font-size:11px;letter-spacing:.5px;text-align:center;padding:8px 15px}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(250,249,246,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(220,214,202,.8)}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;min-width:205px}
+.brand img{width:46px;height:46px;object-fit:cover;border-radius:50%;border:1px solid var(--line)}
+.brand-name{font-weight:800;font-size:12px;letter-spacing:1.1px;line-height:1.25}
+.brand-name span{display:block;color:#9b7944;font-size:10px;letter-spacing:2.5px;margin-top:3px}
+.nav-links{display:flex;align-items:center;gap:23px;font-size:12px;font-weight:700;color:#55534d}
+.nav-links a{transition:.2s}.nav-links a:hover{color:#a38348}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.menu-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:50%;width:42px;height:42px;font-size:20px}
+.hero{padding:66px 0 58px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:52px;align-items:center}
+.hero-copy h1{font-size:clamp(43px,6vw,72px);letter-spacing:-1.8px;margin:17px 0 18px}
+.hero-copy h1 em{font-style:normal;color:#a8864d}
+.hero-copy>p{max-width:570px;font-size:15px;line-height:1.9}
+.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:27px}
+.hero-note{display:flex;align-items:center;gap:13px;margin-top:32px;color:#77756e;font-size:12px}
+.hero-note strong{color:var(--ink);font-size:13px}
+.note-line{width:38px;height:1px;background:var(--gold)}
+.hero-visual{position:relative;min-height:460px}
+.hero-panel{position:absolute;inset:0 25px 20px 30px;border-radius:190px 190px 24px 24px;background:linear-gradient(145deg,#e9dfcd,#c7b18b);overflow:hidden}
+.hero-panel:before{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.55);border-radius:180px 180px 17px 17px;z-index:2;pointer-events:none}
+.hero-panel img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-stamp{position:absolute;right:0;bottom:0;background:var(--ink);color:#fff;padding:22px 25px;border-radius:18px;box-shadow:var(--shadow);max-width:205px}
+.hero-stamp small{display:block;color:var(--gold-light);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.hero-stamp strong{display:block;font-family:"Playfair Display";font-size:23px;line-height:1.2;margin-top:5px}
+.hero-index{position:absolute;left:0;top:24px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;letter-spacing:3px;color:#9a8a6d}
+.trust-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.trust-inner{display:grid;grid-template-columns:repeat(4,1fr);padding:21px 0;gap:15px}
+.trust-item{display:flex;align-items:center;justify-content:center;gap:10px;font-size:12px;font-weight:700;color:#4c4a44}
+.trust-item b{font-size:19px;color:#a38348}
+.section{padding:88px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}
+.section-head p{max-width:490px;font-size:14px;line-height:1.8}
+.section-head h2{margin-top:9px}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px}
+.about-dark{background:var(--ink);color:#fff;padding:38px;border-radius:var(--radius);min-height:100%;position:relative;overflow:hidden}
+.about-dark:after{content:"✦";position:absolute;font-size:180px;right:15px;bottom:-65px;color:rgba(255,255,255,.045)}
+.about-dark h3{font-size:32px;margin:14px 0}
+.about-dark p{color:#d0ccc2;font-size:14px;line-height:1.9}
+.about-dark .eyebrow{color:var(--gold-light)}
+.about-content{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px}
+.about-content p{font-size:14px;line-height:1.95;margin-bottom:13px}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+.timeline div{background:var(--paper);padding:15px;border-radius:14px}
+.timeline strong{display:block;font-family:"Playfair Display";font-size:20px}
+.timeline span{font-size:11px;color:var(--muted)}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.value-card{padding:24px;border:1px solid var(--line);background:#fff;border-radius:18px}
+.value-card .symbol{font-size:25px;color:#a38348}
+.value-card h3{font-size:21px;margin:10px 0 7px}
+.value-card p{font-size:13px;line-height:1.8}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.team-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:23px;transition:.25s}
+.team-card:hover,.product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.team-avatar{width:55px;height:55px;border-radius:17px;background:#f0eadf;display:grid;place-items:center;font-size:25px;margin-bottom:17px}
+.team-card h3{font-family:"DM Sans";font-size:15px;font-weight:800}
+.team-card .role{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:#a38348;font-weight:800;display:block;margin:5px 0 10px}
+.team-card p{font-size:12px;line-height:1.8}
+.products-section{background:#f1eee7}
+.product-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 22px;flex-wrap:wrap}
+.search-box{position:relative;flex:1;max-width:330px}
+.search-box input{width:100%;padding:13px 16px 13px 42px;border:1px solid #ddd6c9;border-radius:999px;background:#fff;outline:none;font:inherit;font-size:12px}
+.search-box input:focus{border-color:var(--gold)}
+.search-icon{position:absolute;left:16px;top:10px;color:#8d887d}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{border:1px solid #d9d2c5;background:transparent;border-radius:999px;padding:9px 14px;font-size:11px;font-weight:800;color:#666157;cursor:pointer}
+.filter-btn.active,.filter-btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.product-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s}
+.product-photo{height:245px;background:#e8e2d7;position:relative;overflow:hidden}
+.product-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.product-card:hover .product-photo img{transform:scale(1.05)}
+.product-tag{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.92);padding:6px 10px;border-radius:999px;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.product-info{padding:19px}
+.product-info h3{font-family:"DM Sans";font-size:15px;font-weight:800}
+.product-info p{font-size:12px;line-height:1.7;min-height:42px;margin:7px 0 13px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-size:15px;font-weight:800}
+.buy-link{background:#ee4d2d;color:#fff;padding:10px 13px;border-radius:10px;font-size:11px;font-weight:800}
+.empty-state{display:none;text-align:center;padding:35px;color:var(--muted);grid-column:1/-1}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.service-card{padding:29px;background:#fff;border:1px solid var(--line);border-radius:20px;position:relative;overflow:hidden}
+.service-card .service-icon{width:53px;height:53px;display:grid;place-items:center;background:#f2ecdf;border-radius:16px;font-size:25px}
+.service-card h3{font-size:22px;margin:18px 0 9px}
+.service-card p{font-size:13px;line-height:1.85;min-height:70px}
+.service-card a{margin-top:17px;font-size:12px;font-weight:800;color:#9b7944;display:inline-flex;gap:7px}
+.gallery-section{background:#fff}
+.gallery-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-auto-rows:190px;gap:13px}
+.gallery-grid>div{background:#eee8dc;border-radius:17px;overflow:hidden;position:relative}
+.gallery-grid>div:first-child{grid-row:span 2}
+.gallery-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.gallery-grid>div:hover img{transform:scale(1.06)}
+.gallery-grid .gallery-fallback{display:grid;place-items:center;color:#8d826d;font-size:35px;height:100%}
+.gallery-cta{text-align:center;margin-top:26px}
+.cta-band{background:var(--green);color:#fff;border-radius:25px;padding:43px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.cta-band h2{font-size:clamp(27px,4vw,40px);max-width:620px;margin-top:8px}
+.cta-band p{color:#d4ddd6;font-size:13px;margin-top:10px}
+.cta-band .eyebrow{color:#e5d2a9}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px}
+.contact-copy{padding:20px 0}
+.contact-copy h2{margin:10px 0 14px}
+.contact-copy p{font-size:14px;line-height:1.9}
+.contact-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contact-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px;transition:.2s}
+.contact-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.contact-card .contact-icon{font-size:24px;margin-bottom:13px}
+.contact-card strong{display:block;font-size:14px}
+.contact-card span{font-size:11px;color:var(--muted)}
+.address-card{grid-column:1/-1;background:#f0ece3}
+.footer{background:var(--ink);color:#fff;padding:45px 0 22px}
+.footer-top{display:flex;justify-content:space-between;gap:25px;align-items:start;padding-bottom:30px}
+.footer-brand{font-family:"Playfair Display";font-size:25px}
+.footer p{color:#bdb9ae;font-size:12px;max-width:360px;margin-top:8px}
+.footer-links{display:flex;gap:17px;flex-wrap:wrap;font-size:11px;color:#d6d1c6}
+.footer-bottom{border-top:1px solid #393832;padding-top:17px;display:flex;justify-content:space-between;gap:12px;color:#a9a59b;font-size:10px}
+.back-top{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border:0;border-radius:50%;background:var(--gold);color:var(--ink);font-size:19px;cursor:pointer;box-shadow:var(--shadow);display:none;z-index:80}
+.back-top.show{display:block}
+@media(max-width:950px){
+ .nav-links{gap:13px}.nav-actions .btn{padding:11px 15px}
+ .hero-grid{gap:25px}.hero-visual{min-height:400px}
+ .team-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+ .container{width:min(100% - 30px,var(--max))}
+ .topbar{font-size:10px}
+ .nav{min-height:68px}.brand{min-width:0}.brand img{width:40px;height:40px}
+ .menu-toggle{display:block}.nav-actions>.btn{display:none}
+ .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--paper);padding:15px 22px 20px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}
+ .nav-links.open{display:flex}.nav-links a{padding:12px 0;border-bottom:1px solid var(--line)}
+ .hero{padding:43px 0 40px}.hero-grid{grid-template-columns:1fr;gap:28px}
+ .hero-copy h1{font-size:48px}.hero-copy>p{font-size:14px}
+ .hero-visual{min-height:360px;margin:0 5px 10px 15px}
+ .hero-panel{inset:0 20px 15px 18px}.hero-stamp{right:0;padding:17px 19px}
+ .trust-inner{grid-template-columns:1fr 1fr;padding:16px 0}.trust-item{justify-content:flex-start;font-size:11px}
+ .section{padding:62px 0}.section-head{display:block}.section-head p{margin-top:12px}
+ .about-grid{grid-template-columns:1fr}.about-dark,.about-content{padding:26px}
+ .values{grid-template-columns:1fr}.timeline{gap:7px}.timeline div{padding:11px}.timeline strong{font-size:17px}
+ .product-grid,.services-grid{grid-template-columns:1fr 1fr;gap:12px}
+ .product-photo{height:190px}.product-info{padding:14px}.product-info p{min-height:58px}
+ .product-bottom{align-items:flex-start;flex-direction:column}.buy-link{width:100%;text-align:center}
+ .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:145px}.gallery-grid>div:first-child{grid-row:span 2}
+ .cta-band{padding:28px;display:block}.cta-band .btn{margin-top:20px}
+ .contact-grid{grid-template-columns:1fr}.contact-copy{padding:0}
+ .footer-top{display:block}.footer-links{margin-top:20px}
+}
+@media(max-width:430px){
+ .hero-copy h1{font-size:42px}.hero-actions .btn{width:100%}
+ .hero-visual{min-height:315px}.hero-stamp{max-width:175px}
+ .team-grid{gap:10px}.team-card{padding:16px}.team-card h3{font-size:13px}
+ .product-grid,.services-grid{grid-template-columns:1fr}
+ .product-photo{height:235px}.product-info p{min-height:0}
+ .product-bottom{flex-direction:row;align-items:center}.buy-link{width:auto}
+ .contact-cards{grid-template-columns:1fr 1fr}.contact-card{padding:16px}
+ .footer-bottom{display:block;line-height:2}
+}
+.team-avatar{
+  width:70px; height:70px;
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  color:white; font-weight:800; font-size:22px; letter-spacing:1px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+  border:3px solid white;
+  margin:0 auto 12px;
+}
+/* ===== KATALOG JASA KESENIAN BETAWI ===== */
+.arts-section {
+  background: #faf9f6;
+}
+
+.arts-intro {
+  max-width: 650px;
+  margin-bottom: 30px;
+}
+
+.arts-category {
+  margin: 38px 0 20px;
+}
+
+.arts-category h3 {
+  font-size: 25px;
+  margin-top: 8px;
+}
+
+.arts-category p {
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.arts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.arts-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  padding: 23px;
+  transition: .25s;
+}
+
+.arts-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.arts-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: #f2ecdf;
+  border-radius: 14px;
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.arts-card h3 {
+  font-family: "DM Sans";
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.arts-card .arts-desc {
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 9px 0 15px;
+  min-height: 65px;
+}
+
+.arts-meta {
+  background: #f8f6f1;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 15px;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.arts-price {
+  display: none;
+  background: #f2ecdf;
+  border-radius: 13px;
+  padding: 15px;
+  margin-bottom: 13px;
+  animation: priceReveal .3s ease;
+}
+
+.arts-price.show {
+  display: block;
+}
+
+.arts-price small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.arts-price strong {
+  display: block;
+  font-size: 21px;
+  color: var(--green);
+  margin-top: 3px;
+}
+
+.arts-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.arts-reveal {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #d8c9a9;
+  background: transparent;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.arts-reveal:hover {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.arts-wa {
+  display: none;
+  width: 100%;
+  padding: 12px;
+  background: var(--green);
+  color: white;
+  text-align: center;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.arts-wa.show {
+  display: block;
+}
+
+.arts-wa:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.arts-note {
+  margin-top: 25px;
+  padding: 19px;
+  background: #f1eee7;
+  border-radius: 15px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+@keyframes priceReveal {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width:760px) {
+  .arts-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .arts-card {
+    padding: 16px;
+  }
+
+  .arts-card .arts-desc {
+    min-height: 85px;
+  }
+}
+
+@media(max-width:430px) {
+  .arts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .arts-card .arts-desc {
+    min-height: 0;
+  }
+}
+.layanan-img{
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #E8A020;
+  margin-bottom: 12px;
+}
+</style>
+</head>
+<body>
+<div class="topbar">MERAWAT WARISAN BUDAYA • MENGHADIRKAN KREASI BETAWI UNTUK SEMUA</div>
+<header class="site-header">
+ <div class="container nav">
+  <a class="brand" href="#beranda" aria-label="Pernak Pernik Betawi">
+   <img src="logo1.jpeg" alt="Logo Pernak Pernik Betawi" onerror="this.style.display='none'">
+   <div class="brand-name">PERNAK PERNIK<span>BETAWI</span></div>
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+   <a href="#beranda">Beranda</a><a href="#profil">Tentang Kami</a><a href="#team">Tim</a>
+   <a href="#produk">Produk</a><a href="#kesenian">Jasa Kesenian</a><a href="#layanan">Layanan</a><a href="#katalog">Galeri</a><a href="#kontak">Kontak</a>
+  </nav>
+  <div class="nav-actions">
+   <a class="btn btn-gold" href="https://id.shp.ee/NE7w7x4K" target="_blank" rel="noopener">Kunjungi Shopee ↗</a>
+   <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="beranda">
+ <div class="container hero-grid">
+  <div class="hero-copy">
+   <div class="eyebrow">Est. 13 Mei 2022 • Berawal dari 2019</div>
+   <h1>Merawat Tradisi,<br><em>Menghadirkan Kreasi.</em></h1>
+   <p>Pernak Pernik Betawi menghadirkan beragam souvenir, dekorasi, kembang kelapa, dan layanan kesenian tradisional. Kami percaya budaya Betawi akan terus hidup ketika dirawat, dikembangkan, dan diperkenalkan kepada generasi berikutnya.</p>
+   <div class="hero-actions">
+    <a class="btn" href="#produk">Jelajahi Produk ↗</a>
+    <a class="btn btn-gold" href="#kesenian">
+      Jasa Kesenian ↗
+    </a>
+    <a class="btn btn-outline" href="#profil">
+      Kenali Kami ↗
+    </a>
+   </div>
+   <div class="hero-note"><span class="note-line"></span><div><strong>Budaya adalah identitas.</strong><br>Tradisi yang terus tumbuh bersama zaman.</div></div>
+  </div>
+  <div class="hero-visual">
+   <span class="hero-index">IDENTITAS • KREATIVITAS • TRADISI</span>
+   <div class="hero-panel"><img src="amerika.jpg" alt="Karya kembang kelapa Betawi" onerror="this.src='ondel.jpg';this.onerror=null"></div>
+   <div class="hero-stamp"><small>Warisan budaya</small><strong>Betawi, selalu di hati.</strong></div>
+  </div>
+ </div>
+</section>
+
+<div class="trust-strip"><div class="container trust-inner">
+ <div class="trust-item"><b>✦</b> Produk khas Betawi</div>
+ <div class="trust-item"><b>✦</b> Kreasi dan dekorasi</div>
+ <div class="trust-item"><b>✦</b> Jasa kesenian tradisional</div>
+ <div class="trust-item"><b>✦</b> Melayani berbagai acara</div>
+</div></div>
+
+<section class="section" id="profil">
+ <div class="container">
+  <div class="section-head"><div><div class="eyebrow">01 — Cerita Kami</div><h2>Berawal dari berbudaya,<br>bertumbuh menjadi karya.</h2></div><p>Lebih dari sekadar produk, setiap karya menjadi bagian dari upaya memperkenalkan kekayaan budaya Betawi.</p></div>
+  <div class="about-grid">
+   <div class="about-dark"><div class="eyebrow">Filosofi Pernak Pernik Betawi</div><h3>Tradisi bukan untuk ditinggalkan, tetapi harus dihidupkan,lestarikan dan dikembangkan.</h3><p>Kami memadukan nilai tradisional dengan kreativitas masa kini agar budaya Betawi tetap dekat dengan masyarakat dan dikenal lintas generasi.</p></div>
+   <div class="about-content">
+    <p>Pernak Pernik Betawi merupakan usaha yang bergerak di bidang kerajinan tangan, souvenir, dekorasi, serta penyediaan jasa kesenian dan kebudayaan Betawi. Kami hadir dengan semangat untuk memperkenalkan, menjaga, dan melestarikan kekayaan budaya Betawi melalui berbagai produk kreatif dan pertunjukan seni tradisional.</p>
+    <p>Perjalanan kami berawal pada tahun 2019 dengan nama Pernak Pernik Kembang, yang berfokus pada produksi kerajinan kembang kelapa atau manggar. Pada 13 Mei 2022, usaha ini berkembang dan resmi menggunakan identitas Pernak Pernik Betawi.</p>
+    <p>Hingga saat ini, kami terus mengembangkan produk souvenir, miniatur Ondel-ondel, dekorasi ornamen Betawi, serta layanan kesenian seperti Palang Pintu, Tanjidor, dan Gambang Kromong. Bagi kami, budaya adalah identitas yang harus terus dijaga dan diperkenalkan kepada generasi mendatang.</p>
+    <div class="timeline"><div><strong>2019</strong><span>Awal perjalanan Kembang Kelapa</span></div><div><strong>2022</strong><span>Identitas Pernak Pernik Betawi</span></div><div><strong>Sekarang</strong><span>Produk, dekorasi & kesenian</span></div></div>
+   </div>
+  </div>
+  <div class="values">
+   <div class="value-card"><div class="symbol">✧</div><h3>Visi Kami</h3><p>Menjadi distributor kerajinan tangan khas Betawi yang berkualitas, unik, dan mampu melestarikan budaya lokal secara berkelanjutan.</p></div>
+   <div class="value-card"><div class="symbol">◈</div><h3>Misi Kami</h3><p>Menghadirkan produk berkualitas, mendukung kreativitas pengrajin lokal, melestarikan budaya Betawi, dan menjaga kepercayaan pelanggan.</p></div>
+   <div class="value-card"><div class="symbol">❖</div><h3>Nilai Kami</h3><p>Mengutamakan kreativitas, kualitas, pelayanan, dan kecintaan terhadap warisan budaya Betawi.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="team" style="padding-top:0">
+ <div class="container">
+  <div class="section-head"><div><div class="eyebrow">02 — Di Balik Brand</div><h2>Orang-orang di balik karya.</h2></div><p>Tim yang bekerja dengan semangat, kreativitas, dan kepedulian untuk membawa budaya Betawi semakin dikenal.</p></div>
+  <div class="team-grid" id="teamList"></div>
+ </div>
+</section>
+
+<section class="section products-section" id="produk">
+ <div class="container">
+  <div class="section-head"><div><div class="eyebrow">03 — Pilihan Karya</div><h2>Produk unggulan kami.</h2></div><p>Temukan souvenir dan ornamen khas Betawi untuk koleksi pribadi, hadiah, maupun kebutuhan acara.</p></div>
+  <div class="product-toolbar">
+   <div class="search-box"><span class="search-icon">⌕</span><input type="search" id="productSearch" placeholder="Cari produk..." aria-label="Cari produk"></div>
+   <div class="filters" id="productFilters"><button class="filter-btn active" data-filter="Semua">Semua</button><button class="filter-btn" data-filter="Souvenir">Souvenir</button><button class="filter-btn" data-filter="Dekorasi">Dekorasi</button><button class="filter-btn" data-filter="Ornamen">Ornamen</button></div>
+  </div>
+  <div class="product-grid" id="produkList"></div>
+ </div>
+</section>
+
+<section class="section arts-section" id="kesenian">
+    <div class="container">
+   
+     <div class="section-head">
+      <div>
+       <div class="eyebrow">04 — Pertunjukan & Budaya</div>
+       <h2>Jasa kesenian Betawi.</h2>
+      </div>
+      <p>
+       Hadirkan kemeriahan budaya Betawi dalam berbagai acara.
+       Kami menyediakan paket kesenian maupun jasa pertunjukan satuan
+       untuk kebutuhan acara Anda.
+      </p>
+     </div>
+   
+     <!-- PAKET KESENIAN -->
+     <div class="arts-category">
+      <div class="eyebrow">Pilihan Paket Palang Pintu</div>
+      <p>Pilihan kombinasi pertunjukan untuk memeriahkan acara Anda.</p>
+     </div>
+   
+     <div class="arts-grid" id="paketList"></div>
+   
+     <!-- JASA SATUAN -->
+     <div class="arts-category">
+      <div class="eyebrow">Layanan Individual</div>
+      <p>Pilih jenis kesenian sesuai kebutuhan dan konsep acara.</p>
+     </div>
+   
+     <div class="arts-grid" id="jasaKesenianList"></div>
+   
+     <div class="arts-note">
+      <strong>Informasi Pemesanan</strong>
+      <p>
+       Harga yang ditampilkan merupakan informasi awal.
+       Untuk mengetahui detail layanan, ketersediaan jadwal,
+       lokasi pertunjukan, dan kebutuhan acara, silakan
+       konfirmasi langsung melalui WhatsApp.
+      </p>
+     </div>
+   
+    </div>
+   </section>
+<section class="section" id="layanan">
+ <div class="container">
+  <div class="section-head"><div><div class="eyebrow">04 — Layanan Kami</div><h2>Budaya hadir di setiap acara.</h2></div><p>Kami menyediakan produk dan layanan untuk memeriahkan berbagai kegiatan, mulai dari acara keluarga hingga kegiatan resmi dan pawai budaya.</p></div>
+  <div class="services-grid" id="layananList"></div>
+ </div>
+</section>
+
+<section class="section gallery-section" id="katalog">
+ <div class="container">
+  <div class="section-head"><div><div class="eyebrow">05 — Galeri Karya</div><h2>Potongan cerita dalam karya.</h2></div><p>Lihat beberapa karya dan produk Pernak Pernik Betawi. Kunjungi Instagram kami untuk melihat koleksi lainnya.</p></div>
+  <div class="gallery-grid" id="katalogList"></div>
+  <div class="gallery-cta"><a class="btn btn-outline" href="https://www.instagram.com/pernakpernik_betawi" target="_blank" rel="noopener">Lihat Galeri Instagram ↗</a></div>
+ </div>
+</section>
+
+<section class="section" style="padding-bottom:0">
+ <div class="container"><div class="cta-band"><div><div class="eyebrow">Punya acara atau kebutuhan khusus?</div><h2>Mari hadirkan nuansa Betawi dalam momen istimewa Anda.</h2><p>Konsultasikan kebutuhan souvenir, dekorasi, maupun jasa kesenian bersama tim kami.</p></div><a class="btn btn-gold" href="https://wa.me/6281413226496?text=Halo%20Pernak%20Pernik%20Betawi%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener">Konsultasi via WhatsApp ↗</a></div></div>
+</section>
+
+<section class="section" id="kontak">
+ <div class="container contact-grid">
+  <div class="contact-copy"><div class="eyebrow">06 — Hubungi Kami</div><h2>Mari terhubung.</h2><p>Untuk informasi produk, pemesanan, kerja sama, maupun layanan kesenian Betawi, silakan hubungi kami melalui kanal berikut.</p><div style="margin-top:22px"><a class="btn" href="https://id.shp.ee/NE7w7x4K" target="_blank" rel="noopener">Belanja di Shopee ↗</a></div></div>
+  <div class="contact-cards">
+   <a class="contact-card" href="https://wa.me/6281413226496?text=Halo%20Pernak%20Pernik%20Betawi" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/whatsapp/25D366" style="width:38px;height:38px;margin:auto;display:block" alt="WA"><strong>WhatsApp</strong><span>0814-1322-6496 · Chat kami</span></a>
+   <a class="contact-card" href="https://www.instagram.com/pernakpernik_betawi" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/instagram/E4405F" style="width:38px;height:38px;margin:auto;display:block" alt="IG"><strong>Instagram</strong><span>@pernakpernik_betawi</span></a>
+   <a class="contact-card" href="https://www.facebook.com/share/1Z6J5pA7d2/" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/facebook/1877F2" style="width:38px;height:38px;margin:auto;display:block" alt="FB"><strong>Facebook</strong><span>Pernak Pernik Betawi</span></a>
+   <a class="contact-card" href="https://id.shp.ee/NE7w7x4K" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/0/0e/Shopee_logo.svg" style="width:38px;height:38px;margin:auto;display:block" alt="Shopee"><strong>Shopee</strong><span>Kunjungi toko online kami</span></a>
+   <div class="contact-card address-card"><div class="contact-icon">⌖</div><strong>Lokasi</strong><span>Jl. Sambiloto Raya No.7 Kp Baru, RT.10/RW.6, Kayu Putih, Kec. Pulo Gadung, Jakarta Timur 13210</span></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="container">
+  <div class="footer-top"><div><div class="footer-brand">Pernak Pernik Betawi</div><p>Merawat warisan budaya, mengembangkan kreativitas, dan menghadirkan karya Betawi untuk generasi masa kini.</p></div>
+   <div class="footer-links"><a href="#profil">Tentang Kami</a><a href="#produk">Produk</a><a href="#kesenian">Jasa Kesenian</a><a href="#layanan">Layanan</a><a href="#katalog">Galeri</a><a href="#kontak">Kontak</a></div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="year"></span> Pernak Pernik Betawi. All Rights Reserved.</span><span>EST. 2022 · LESTARIKAN BUDAYA BETAWI</span></div>
+ </div>
+</footer>
+<button class="back-top" id="backTop" aria-label="Kembali ke atas">↑</button>
+
+<script>
+const LINK_SHOPEE = "https://id.shp.ee/NE7w7x4K";
+const LINK_WA = "https://wa.me/6281413226496";
+
+const team = [
+  {inisial:"IA", nama:"Iqhbal Albaitullah", jabatan:"Founder", warna:"linear-gradient(135deg,#C62828,#FF7043)", desc:"Pendiri dan penanggung jawab utama brand serta produksi."},
+  {inisial:"RA", nama:"Rizky Alamsyah", jabatan:"Social Media Admin", warna:"linear-gradient(135deg,#1565C0,#42A5F5)", desc:"Mengelola media sosial, konten, dan komunikasi pelanggan."},
+  {inisial:"AH", nama:"Ahmad Hafiz", jabatan:"Marketing", warna:"linear-gradient(135deg,#2E7D32,#66BB6A)", desc:"Mengelola pemasaran, kerja sama, dan kegiatan event."},
+  {inisial:"JN", nama:"Jaki Nazara", jabatan:"Operasional", warna:"linear-gradient(135deg,#6A1B9A,#AB47BC)", desc:"Mengelola produksi, pengemasan, dan pengiriman."},
+];
+
+const produk = [
+ {foto:"produk1.jpeg.jpeg",nama:"Miniatur Ondel-Ondel",kategori:"Souvenir",desc:"Souvenir khas Betawi handmade, tinggi sekitar 35 cm.",harga:"Rp 75.000"},
+ {foto:"produk2.jpeg.jpeg",nama:"Kembang Kelapa",kategori:"Dekorasi",desc:"Pajangan untuk pernikahan dan berbagai acara. Tersedia pilihan ukuran.",harga:"Mulai Rp 200.000"},
+ {foto:"produk3.jpeg.jpeg",nama:"Topeng Figura Ondel-Ondel",kategori:"Ornamen",desc:"Hiasan meja atau dinding bernuansa budaya Betawi.",harga:"Rp 215.000"},
+ {foto:"produk4.jpeg.jpeg",nama:"Gantungan Kunci Ondel-Ondel",kategori:"Souvenir",desc:"Souvenir mini khas Betawi yang praktis untuk buah tangan.",harga:"Rp 15.000"},
+ {foto:"produk5.jpeg.jpeg",nama:"Ondel-Ondel 75 cm",kategori:"Ornamen",desc:"Pilihan pajangan dan koleksi dengan nuansa khas Betawi.",harga:"Rp 165.000"},
+ {foto:"produk6.jpeg.jpeg",nama:"Kembang Ondel-Ondel",kategori:"Dekorasi",desc:"Ornamen berbahan plastik foil dengan pilihan warna.",harga:"Rp 50.000"}
+];
+
+const paketKesenian = [
+ {
+  nama: "Paket 1",
+  harga: "Rp6.500.000",
+  deskripsi: "Paket lengkap untuk memeriahkan acara dengan perpaduan beberapa kesenian Betawi.",
+  rincian: [
+   "Palang Pintu : 4 orang",
+   "Kembang Kelapa : 2 orang",
+   "Iringan Hadroh : 3–4 orang",
+   "Petasan",
+   "Tari Persembahan : 2–4 orang"
+  ]
+ },
+ {
+  nama: "Paket 2",
+  harga: "Rp6.000.000",
+  deskripsi: "Kombinasi kesenian tradisional untuk penyambutan dan acara spesial.",
+  rincian: [
+   "Palang Pintu : 4 orang",
+   "Kembang Kelapa : 2 orang",
+   "Iringan Hadroh : 3–4 orang",
+   "Tari Persembahan : 2–4 orang"
+  ]
+ },
+ {
+  nama: "Paket 3",
+  harga: "Rp2.500.000",
+  deskripsi: "Paket kesenian Betawi untuk kebutuhan penyambutan acara.",
+  rincian: [
+   "Palang Pintu : 4 orang",
+   "Kembang Kelapa : 2 orang",
+   "Iringan Hadroh : 3–4 orang"
+  ]
+ },
+ {
+  nama: "Paket 4",
+  harga: "Rp2.000.000",
+  deskripsi: "Paket sederhana untuk menghadirkan suasana budaya Betawi.",
+  rincian: [
+   "Palang Pintu : 4 orang",
+   "Iringan Hadroh : 3–4 orang"
+  ]
+ }
+];
+
+const jasaKesenian = [
+ {
+  nama: "Palang Pintu",
+  harga: "Rp1.800.000",
+  orang: "4 orang",
+  deskripsi: "Pertunjukan tradisional Betawi untuk penyambutan pernikahan dan berbagai acara."
+ },
+ {
+  nama: "Iringan Hadroh",
+  harga: "Rp800.000",
+  orang: "4 orang",
+  deskripsi: "Iringan musik hadroh untuk memeriahkan kegiatan dan acara budaya."
+ },
+ {
+  nama: "Iringan Ketimpring",
+  harga: "Rp1.200.000",
+  orang: "3 orang",
+  deskripsi: "Pertunjukan iringan ketimpring untuk berbagai kegiatan dan acara."
+ },
+ {
+  nama: "Iringan Marawis",
+  harga: "Rp1.200.000",
+  orang: "6 orang",
+  deskripsi: "Pertunjukan musik marawis untuk memeriahkan acara."
+ },
+ {
+  nama: "Tari Persembahan",
+  harga: "Rp4.500.000",
+  orang: "4 orang",
+  deskripsi: "Tarian penyambutan dengan pilihan Tari Lenggang Nyai atau Tari Kinang Kilaras."
+ },
+ {
+  nama: "Ondel-Ondel Live Music",
+  harga: "Rp4.000.000",
+  orang: "8–10 orang",
+  deskripsi: "Pertunjukan Ondel-ondel dengan iringan musik langsung."
+ },
+ {
+  nama: "Ondel-Ondel Pajangan",
+  harga: "Rp1.500.000",
+  orang: "Pajangan",
+  deskripsi: "Ondel-ondel untuk kebutuhan pajangan dan dekorasi acara."
+ },
+ {
+  nama: "Petasan 2 Meter",
+  harga: "Rp500.000",
+  orang: "2 meter",
+  deskripsi: "Layanan petasan untuk kebutuhan acara. Detail pelaksanaan dikonfirmasi melalui WhatsApp."
+ },
+ {
+  nama: "Manusia Petasan",
+  harga: "Rp1.000.000",
+  orang: "—",
+  deskripsi: "Layanan pertunjukan manusia petasan untuk kebutuhan acara."
+ },
+ {
+  nama: "Tanjidor",
+  harga: "Rp6.000.000",
+  orang: "6–8 orang",
+  deskripsi: "Kesenian musik tradisional Betawi untuk pengarakan dan pertunjukan."
+ },
+ {
+  nama: "Gambang Klasik",
+  harga: "Rp6.500.000",
+  orang: "8–10 orang",
+  deskripsi: "Pertunjukan musik Gambang Kromong klasik khas Betawi."
+ },
+ {
+  nama: "Gambang Modern",
+  harga: "Rp10.000.000",
+  orang: "15–17 orang",
+  deskripsi: "Pertunjukan Gambang Modern untuk memeriahkan berbagai acara."
+ }
+];
+const layanan = [
+ {foto:"layanansouvenir.jpeg", judul:"Souvenir Betawi",desc:"Miniatur Ondel-ondel, topeng Betawi, gantungan kunci, dan berbagai pilihan souvenir. Tersedia opsi kebutuhan acara.",pesan:"Halo, saya ingin bertanya tentang souvenir Betawi."},
+ {foto:"layanandekorasi.jpeg", judul:"Dekorasi Kembang Kelapa",desc:"Kembang kelapa dan ornamen khas Betawi untuk pernikahan, khitanan, penyambutan, dan berbagai acara.",pesan:"Halo, saya ingin bertanya tentang dekorasi dan kembang kelapa."},
+ {foto:"layanankesenian.jpeg", judul:"Jasa Sewa Kesenian",desc:"Layanan Palang Pintu, Ondel-ondel, Tanjidor, Gambang Kromong, dan pertunjukan budaya lainnya.",pesan:"Halo, saya ingin bertanya tentang jasa sewa kesenian Betawi."}
+];
+
+const katalog = [
+ {file:"katalog1.jpeg",alt:"Pajangan Kembang Kelapa"},
+ {file:"katalog2.jpg",alt:"Palang Pintu"},
+ {file:"katalog3.jpeg",alt:"Kembang Ondel Ondel"},
+ {file:"katalog4.jpeg",alt:"Ondel Ondel Live Music"},
+ {file:"katalog5.jpeg",alt:"Miniatur Ondel Ondel"},
+ {file:"katalog6.jpeg",alt:"Gambang Kromong"}
+];
+
+document.getElementById("teamList").innerHTML = team.map(t => `
+ <article class="team-card"><div class="team-avatar" style="background:${t.warna}">${t.inisial}</div><h3>${t.nama}</h3><span class="role">${t.jabatan}</span><p>${t.desc}</p></article>
+`).join("");
+
+function renderProducts(){
+ const query = document.getElementById("productSearch").value.trim().toLowerCase();
+ const active = document.querySelector(".filter-btn.active").dataset.filter;
+ const filtered = produk.filter(p => (active==="Semua" || p.kategori===active) &&
+  (p.nama+" "+p.desc+" "+p.kategori).toLowerCase().includes(query));
+ const list = document.getElementById("produkList");
+ if(!filtered.length){list.innerHTML='<div class="empty-state" style="display:block">Produk tidak ditemukan. Coba kata kunci lain.</div>';return;}
+ list.innerHTML = filtered.map(p => `
+  <article class="product-card">
+   <div class="product-photo"><span class="product-tag">${p.kategori}</span><img src="${p.foto}" alt="${p.nama}" loading="lazy" onerror="this.style.display='none'"></div>
+   <div class="product-info"><h3>${p.nama}</h3><p>${p.desc}</p><div class="product-bottom"><span class="price">${p.harga}</span><a class="buy-link" href="${LINK_SHOPEE}" target="_blank" rel="noopener">Cek di Shopee ↗</a></div></div>
+  </article>`).join("");
+}
+renderProducts();
+document.getElementById("productSearch").addEventListener("input",renderProducts);
+document.getElementById("productFilters").addEventListener("click",e=>{
+ const btn=e.target.closest(".filter-btn");if(!btn)return;
+ document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");renderProducts();
+});
+
+function buatKartuKesenian(item, jenis) {
+ const rincian = item.rincian
+  ? `<div class="arts-meta">${item.rincian.map(r => `• ${r}`).join("<br>")}</div>`
+  : `<div class="arts-meta">Jumlah personel / keterangan: ${item.orang}</div>`;
+
+ const pesan = `Halo Pernak Pernik Betawi, saya ingin menanyakan pemesanan ${item.nama}. Mohon informasi detail layanan, jadwal, lokasi, dan persyaratan pemesanan.`;
+
+ const linkWA = `${LINK_WA}?text=${encodeURIComponent(pesan)}`;
+
+ return `
+  <article class="arts-card">
+   <div class="arts-icon">🎭</div>
+   <h3>${item.nama}</h3>
+   <p class="arts-desc">${item.deskripsi}</p>
+
+   ${rincian}
+
+   <div class="arts-price" id="harga-${jenis}-${item.id}">
+    <small>Informasi harga</small>
+    <strong>${item.harga}</strong>
+   </div>
+
+   <div class="arts-buttons">
+    <button class="arts-reveal"
+      onclick="toggleHarga('${jenis}-${item.id}', this)">
+      Lihat Harga
+    </button>
+
+    <a class="arts-wa"
+      href="${linkWA}"
+      target="_blank"
+      rel="noopener">
+      Konfirmasi via WhatsApp ↗
+    </a>
+   </div>
+  </article>
+ `;
+}
+
+paketKesenian.forEach((p, i) => p.id = i + 1);
+jasaKesenian.forEach((j, i) => j.id = i + 1);
+
+document.getElementById("paketList").innerHTML =
+ paketKesenian.map(p => buatKartuKesenian(p, "paket")).join("");
+
+document.getElementById("jasaKesenianList").innerHTML =
+ jasaKesenian.map(j => buatKartuKesenian(j, "jasa")).join("");
+
+function toggleHarga(id, button) {
+ const harga = document.getElementById("harga-" + id);
+ const whatsapp = button.parentElement.querySelector(".arts-wa");
+
+ const tampil = !harga.classList.contains("show");
+
+ harga.classList.toggle("show", tampil);
+ whatsapp.classList.toggle("show", tampil);
+
+ button.textContent = tampil ? "Sembunyikan Harga" : "Lihat Harga";
+}
+document.getElementById("layananList").innerHTML = layanan.map(l=>`
+ <article class="service-card"><img src="${l.foto}" class="layanan-img" alt="${l.judul}"><h3>${l.judul}</h3><p>${l.desc}</p><a href="${LINK_WA}?text=${encodeURIComponent(l.pesan)}" target="_blank" rel="noopener">Konsultasi layanan ↗</a></article>
+`).join("");
+
+document.getElementById("katalogList").innerHTML = katalog.map(k=>`
+ <div><img src="${k.file}" alt="${k.alt}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;gallery-fallback&quot;>✧</div>'"></div>
+`).join("");
+
+const menuToggle=document.getElementById("menuToggle");
+const navLinks=document.getElementById("navLinks");
+menuToggle.addEventListener("click",()=>{
+ const open=navLinks.classList.toggle("open");
+ menuToggle.setAttribute("aria-expanded",String(open));
+ menuToggle.textContent=open?"×":"☰";
+});
+navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+ navLinks.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰";
+}));
+const backTop=document.getElementById("backTop");
+window.addEventListener("scroll",()=>backTop.classList.toggle("show",window.scrollY>450));
+backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
